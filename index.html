@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-18 超級央行週 × 台股 4,562 點洗盤白話戰情室</title>
+<style>
+  :root {
+    --bg-0: #070b14;
+    --bg-1: #0d1424;
+    --bg-2: #131d33;
+    --bg-3: #1b2845;
+    --bd: #243556;
+    --bd-hi: #3b5587;
+    --txt-0: #f8fafc;
+    --txt-1: #cbd5e1;
+    --txt-2: #8b9bb4;
+    --amber: #f59e0b;
+    --amber-lt: #fcd34d;
+    --amber-bg: rgba(245, 158, 11, 0.13);
+    --red: #ef4444;
+    --red-lt: #fca5a5;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --green: #10b981;
+    --green-lt: #6ee7b7;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --cyan: #38bdf8;
+    --cyan-lt: #bae6fd;
+    --cyan-bg: rgba(56, 189, 248, 0.13);
+    --purple: #a855f7;
+    --purple-lt: #d8b4fe;
+    --purple-bg: rgba(168, 85, 247, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 0%, #13203d 0%, var(--bg-0) 58%);
+    color: var(--txt-0);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1760px;
+    min-height: 100vh;
+    margin: 0 auto;
+  }
+  .topbar {
+    background: rgba(13, 20, 36, 0.95);
+    border-bottom: 1px solid var(--bd);
+    padding: 10px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+  .topbar-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #070b14;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .brand-title { font-size: 16.5px; font-weight: 800; letter-spacing: 0.01em; }
+  .brand-sub { font-size: 11.8px; color: var(--txt-2); }
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: var(--cyan-lt);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s;
+    white-space: nowrap;
+  }
+  .action-btn:hover { background: rgba(56, 189, 248, 0.26); color: #fff; }
+  .action-btn.pod-btn {
+    background: rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.5);
+    color: var(--purple-lt);
+  }
+  .action-btn.pod-btn:hover { background: rgba(168, 85, 247, 0.28); color: #fff; }
+  .verdict-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.8px;
+    background: var(--amber-bg);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: var(--amber-lt);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+  }
+  .audio-drawer {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(168,85,247,0.12), rgba(56,189,248,0.08));
+    border: 1px solid rgba(168,85,247,0.42);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .audio-drawer.open { display: flex; }
+  .audio-meta { font-size: 12px; color: var(--txt-1); }
+  .audio-meta b { color: var(--purple-lt); }
+  .audio-drawer audio { height: 34px; width: min(440px, 100%); }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-card {
+    background: var(--bg-2);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    padding: 7px 10px;
+    min-width: 0;
+  }
+  .kpi-lbl { font-size: 11px; color: var(--txt-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-val { font-size: 15.5px; font-weight: 800; margin-top: 1px; }
+  .kpi-sub { font-size: 11px; color: var(--txt-1); margin-top: 1px; }
+  .c-amber { color: var(--amber-lt); }
+  .c-green { color: var(--green-lt); }
+  .c-red { color: var(--red-lt); }
+  .c-cyan { color: var(--cyan-lt); }
+  .c-purple { color: var(--purple-lt); }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 9px 18px;
+    background: rgba(7, 11, 20, 0.72);
+    border-bottom: 1px solid var(--bd);
+  }
+  .tab-btn {
+    background: var(--bg-1);
+    border: 1px solid var(--bd);
+    color: var(--txt-1);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.15s;
+    min-width: 0;
+  }
+  .tab-btn:hover { border-color: var(--bd-hi); color: #fff; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.14));
+    border-color: var(--amber);
+    color: #fff;
+  }
+
+  .main-wrap { padding: 12px 18px 22px; flex: 1; width: 100%; }
+  .panel { display: none; width: 100%; }
+  .panel.active { display: grid; gap: 12px; align-items: start; }
+  .grid-3 { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr) minmax(0, 0.96fr); }
+  .grid-2 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .panel > *, .card, .col-stack, .mini-box { min-width: 0; }
+  .col-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .card {
+    background: rgba(13, 20, 36, 0.92);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--bd);
+    flex-wrap: wrap;
+  }
+  .card-title { font-size: 13.8px; font-weight: 800; color: var(--txt-0); }
+  .pill {
+    font-size: 10.8px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .p-amber { background: var(--amber-bg); color: var(--amber-lt); border: 1px solid rgba(245,158,11,0.4); }
+  .p-green { background: var(--green-bg); color: var(--green-lt); border: 1px solid rgba(16,185,129,0.4); }
+  .p-red { background: var(--red-bg); color: var(--red-lt); border: 1px solid rgba(239,68,68,0.4); }
+  .p-cyan { background: var(--cyan-bg); color: var(--cyan-lt); border: 1px solid rgba(56,189,248,0.4); }
+  .p-purple { background: var(--purple-bg); color: var(--purple-lt); border: 1px solid rgba(168,85,247,0.4); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  th, td {
+    padding: 6px 7px;
+    border-bottom: 1px solid rgba(36, 53, 86, 0.7);
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  th { color: var(--txt-2); font-weight: 700; font-size: 11.4px; background: rgba(19, 29, 51, 0.85); }
+  tr.clickable { cursor: pointer; transition: 0.12s; }
+  tr.clickable:hover, tr.clickable.selected { background: rgba(56, 189, 248, 0.12); }
+
+  .callout-box {
+    border-left: 4px solid var(--amber);
+    background: var(--bg-2);
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 12.4px;
+    color: var(--txt-1);
+    margin-bottom: 8px;
+  }
+  .callout-box b { color: var(--amber-lt); }
+  .callout-box.cyan { border-left-color: var(--cyan); }
+  .callout-box.cyan b { color: var(--cyan-lt); }
+  .callout-box.red { border-left-color: var(--red); }
+  .callout-box.red b { color: var(--red-lt); }
+  .callout-box.green { border-left-color: var(--green); }
+  .callout-box.green b { color: var(--green-lt); }
+
+  .mini-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mini-box {
+    background: var(--bg-2);
+    border: 1px solid var(--bd);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .mini-box h4 { font-size: 12px; color: var(--cyan-lt); margin-bottom: 3px; }
+  .mini-box p { font-size: 12px; color: var(--txt-1); }
+
+  .slider-grp { margin-bottom: 12px; }
+  .slider-lbl { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+  .val-result {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .val-tile {
+    background: var(--bg-2);
+    border: 1px solid var(--bd);
+    border-radius: 7px;
+    padding: 8px;
+    text-align: center;
+  }
+  .val-tile .num { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+  .f-btn {
+    background: var(--bg-2);
+    border: 1px solid var(--bd);
+    color: var(--txt-1);
+    font-size: 11.8px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .f-btn.active { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-lt); }
+  .search-inp {
+    flex: 1;
+    min-width: 150px;
+    background: var(--bg-0);
+    border: 1px solid var(--bd);
+    color: var(--txt-0);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.2px;
+  }
+
+  .detail-pane {
+    background: var(--bg-2);
+    border: 1px solid var(--bd-hi);
+    border-radius: 9px;
+    padding: 13px;
+  }
+  .detail-pane h3 { font-size: 16px; margin-bottom: 6px; color: var(--amber-lt); }
+  .detail-row { margin: 8px 0; font-size: 12.6px; color: var(--txt-1); }
+  .detail-row b { color: var(--txt-0); }
+
+  .foot-note {
+    text-align: center;
+    padding: 10px 18px 16px;
+    font-size: 11.5px;
+    color: var(--txt-2);
+    border-top: 1px solid var(--bd);
+  }
+
+  @media (max-width: 1100px) {
+    .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel.active.grid-3, .panel.active.grid-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tabs { grid-template-columns: minmax(0, 1fr); }
+    .mini-grid-2, .val-result { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <span class="brand-badge">WEEKLY WAR-ROOM</span>
+        <span class="brand-title">2026-12-18 超級央行週 × 台股 4,562 點洗盤白話戰情室</span>
+        <span class="brand-sub">12/14–12/18 五日連續劇復盤 × 美台日央行聯手升息 × 全面去識別化公開版</span>
+      </div>
+      <div class="hdr-actions">
+        <span class="verdict-chip"><span class="pulse-dot"></span>白話定調：破兆量有富時灌水，外資空單升至 10.46 萬口防箱型震盪</span>
+        <button class="action-btn pod-btn" id="togglePodBtn" type="button">🎧 收聽白話 Podcast</button>
+        <a class="action-btn" href="./brief.pdf" target="_blank" rel="noopener">📄 開啟三頁戰情 PDF</a>
+      </div>
+    </div>
+
+    <div class="audio-drawer" id="audioDrawer">
+      <div class="audio-meta">
+        <b>🎧 每日投資科技筆記｜週末回顧（2026-12-18）</b>：小晨 × 小宇白話拆解「台股一週洗 4,562 點、富時尾盤真相與美台日三央行升息」
+      </div>
+      <audio controls preload="metadata">
+        <source src="./podcast.mp3" type="audio/mpeg">
+        <source src="./每日投資科技筆記_2026-12-18_台股一週洗4500點與美台日三央行升息白話拆解.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-lbl">本週五天高低震盪 × 週線</div>
+        <div class="kpi-val c-green">4,562 點 / 週 +4.41%</div>
+        <div class="kpi-sub">低 34,847 (12/16) → 高 39,409 (12/18)｜週漲 1,622 點</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">12/18 收盤 × 櫃買 OTC 分歧</div>
+        <div class="kpi-val c-amber">38,437.38 (+0.44%)</div>
+        <div class="kpi-sub">開高 +1,141 吐回｜中小股 OTC 逆勢跌 -1.14%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">12/18 富時尾盤 × 成交總值</div>
+        <div class="kpi-val c-cyan">破 1 兆 (約 1.04–1.12T)</div>
+        <div class="kpi-sub">台積電最後一盤爆 21,888 張拉 10 元收 2,125</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">外資表面買現貨 × 真心加空</div>
+        <div class="kpi-val c-red">期空 104,631 口</div>
+        <div class="kpi-sub">現貨買 +207.7 億，但期空再增 +2,696 口</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">十天三央行聯手升息</div>
+        <div class="kpi-val c-purple">美 4.25 / 台 2.125 / 日 1.5%</div>
+        <div class="kpi-sub">台幣 33.105 升 / 日經 +1.2% / 台 GDP 上修 13.5%</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="t1" type="button">01｜五日洗盤連續劇 × 三央行升息</button>
+    <button class="tab-btn" data-tab="t2" type="button">02｜台積電與空單模擬 ＆ 籌碼拆穿</button>
+    <button class="tab-btn" data-tab="t3" type="button">03｜12/18 強弱焦點 × 0050/0056 換股</button>
+    <button class="tab-btn" data-tab="t4" type="button">04｜下週四日劇本 ＆ [A]/[B]/[C] 證據</button>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- TAB 1 -->
+    <section class="panel active grid-3" id="t1">
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">本週五天連續劇（12/14–12/18 震盪 4,562 點）</span>
+            <span class="pill p-green">週線收紅 +1,622 點</span>
+          </div>
+          <svg viewBox="0 0 420 190" style="width:100%;height:auto;display:block;margin-bottom:8px" aria-label="台股本週五日走勢圖">
+            <rect x="0" y="0" width="420" height="190" rx="8" fill="#0b1222"/>
+            <text x="14" y="21" fill="#94a3b8" font-size="11" font-weight="700">台股加權 12/14–12/18 關鍵轉折點位示意（高低跨距 4,562 點）</text>
+            <line x1="42" y1="42" x2="398" y2="42" stroke="#1e293b" stroke-dasharray="3 3"/>
+            <line x1="42" y1="78" x2="398" y2="78" stroke="#1e293b" stroke-dasharray="3 3"/>
+            <line x1="42" y1="114" x2="398" y2="114" stroke="#1e293b" stroke-dasharray="3 3"/>
+            <line x1="42" y1="150" x2="398" y2="150" stroke="#334155"/>
+            <text x="8" y="46" fill="#64748b" font-size="9.5">39.5K</text>
+            <text x="8" y="82" fill="#64748b" font-size="9.5">38.0K</text>
+            <text x="8" y="118" fill="#64748b" font-size="9.5">36.5K</text>
+            <text x="8" y="154" fill="#64748b" font-size="9.5">34.8K</text>
+            <!-- 39,000 resistance line -->
+            <line x1="42" y1="54" x2="398" y2="54" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1"/>
+            <text x="295" y="49" fill="#fca5a5" font-size="9.5">月線反壓區 ~39,000</text>
+            <!-- 5-day path: Mon 37028 -> Tue 36102 -> Wed low 34847 -> Wed close 36866 -> Thu 38267 -> Fri high 39409 -> Fri close 38437 -->
+            <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="65,101 130,123 185,150 215,105 280,72 340,44 378,68"/>
+            <circle cx="65" cy="101" r="4" fill="#94a3b8"/>
+            <text x="50" y="92" fill="#cbd5e1" font-size="9.5">12/14 37,028</text>
+            <circle cx="130" cy="123" r="4" fill="#ef4444"/>
+            <text x="108" y="137" fill="#fca5a5" font-size="9.5">12/15 殺926</text>
+            <circle cx="185" cy="150" r="4.5" fill="#f59e0b"/>
+            <text x="152" y="164" fill="#fcd34d" font-size="9.5">12/16低 34,847</text>
+            <circle cx="215" cy="105" r="4" fill="#10b981"/>
+            <text x="220" y="109" fill="#6ee7b7" font-size="9.5">V轉 36,866</text>
+            <circle cx="280" cy="72" r="4.5" fill="#10b981"/>
+            <text x="255" y="86" fill="#6ee7b7" font-size="9.5">12/17 38,267</text>
+            <circle cx="340" cy="44" r="4" fill="#a855f7"/>
+            <text x="315" y="37" fill="#d8b4fe" font-size="9.5">高 39,409</text>
+            <circle cx="378" cy="68" r="5" fill="#f59e0b"/>
+            <text x="342" y="82" fill="#fcd34d" font-size="10" font-weight="700">收 38,437</text>
+          </svg>
+          <div class="callout-box">
+            <b>一句白話看懂本週：</b>週三早盤殺破 35,000 點把融資和膽小籌碼洗出場後，三天急彈 4,562 點撞上 39,000 月線天花板，今天只是「搶反彈先結帳」的健康大洗盤。
+          </div>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">今天（12/18）vs. 昨天（12/17）籌碼實盤對照</span>
+            <span class="pill p-amber">結構由普漲轉大分裂</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>對比項目</th><th>12/17（週四）</th><th>12/18（週五・今天）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>加權指數</b></td>
+                <td class="c-green">38,267 (+1,400 / +3.80%)</td>
+                <td class="c-amber">38,437 (+170 / +0.44%)，最高 39,409</td>
+              </tr>
+              <tr>
+                <td><b>中小櫃買 OTC</b></td>
+                <td class="c-green">同步強彈、逾百股漲停</td>
+                <td class="c-red">翻黑大跌 -1.14%（793 漲 vs 503 跌）</td>
+              </tr>
+              <tr>
+                <td><b>成交量能</b></td>
+                <td>7,366 億（量縮追價猶豫）</td>
+                <td class="c-cyan">破 1 兆（富時尾盤灌水佔極大比重）</td>
+              </tr>
+              <tr>
+                <td><b>三大法人現貨</b></td>
+                <td>外資賣 96 億 / 投信買 168 億</td>
+                <td>外資買 207.7 億 / 投信轉賣 21 億</td>
+              </tr>
+              <tr>
+                <td><b>外資期貨空單</b></td>
+                <td class="c-red">淨空 101,935 口</td>
+                <td class="c-red">再增 2,696 口 → <b>104,631 口</b></td>
+              </tr>
+              <tr>
+                <td><b>領軍族群風向</b></td>
+                <td>記憶體、重電、散熱全面噴</td>
+                <td>台積電/鴻海/營建/機器人撐盤；記憶體與 CCL 急殺</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">十天內美、台、日三大央行聯手升息全景</span>
+            <span class="pill p-purple">與早報高利率邏輯呼應</span>
+          </div>
+          <div class="callout-box cyan">
+            <b>為什麼 39,409 點衝不過去？</b>因為三大水龍頭在十天內同步轉緊！不過市場並未恐慌（日經反漲、台幣走升），只是壓住了短線無腦追高空間。
+          </div>
+          <table>
+            <thead>
+              <tr><th>央行 / 日期</th><th>決議動作</th><th>市場真實反應</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>美國 Fed</b><br><small>12/9</small></td>
+                <td>二度升息 1 碼至 <b>4.00%–4.25%</b></td>
+                <td>美 10Y 債息逼近 5%，長天期利率定調高檔。</td>
+              </tr>
+              <tr>
+                <td><b>台灣央行</b><br><small>12/17 決議</small></td>
+                <td>終結連十凍升半碼至 <b>2.125%</b>（18 年高）</td>
+                <td>上修今年 GDP 至 <b>13.50%</b>，且取消第 2 戶房貸成數上限 → 今日營建股漲停。</td>
+              </tr>
+              <tr>
+                <td><b>日本 BOJ</b><br><small>12/18 中午</small></td>
+                <td>7:2 升息 1 碼至 <b>1.5%</b>（31 年高／年升 3 次）</td>
+                <td>日經利空出盡收漲 <b>+1.20%</b> (60,482)；日圓穩在 161.4 附近。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mini-grid-2" style="margin-top:8px">
+            <div class="mini-box">
+              <h4>新台幣匯率 (12/18)</h4>
+              <p>收 <b>33.105 元（升 1.5 分）</b>，熱錢並未恐慌匯出。</p>
+            </div>
+            <div class="mini-box">
+              <h4>美股今晚焦點 (12/18)</h4>
+              <p>逢<b>四巫日期權大結算</b>＋美光/Nike 財報消化，盤前略震盪。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="panel grid-2" id="t2">
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">下週台股推估儀表板（台積電權重 × 量能 × 空單壓力）</span>
+            <span class="pill p-amber">互動壓力模擬</span>
+          </div>
+          <div class="callout-box">
+            <b>估算基準：</b>12/18 收盤 <b>38,437 點</b>（台積電 2,125 元、每波動 10 元約影響加權 80 點）。調整下方三個參數，模擬下週四個交易日指數落點與外資十萬口空單態度：
+          </div>
+          <div class="slider-grp">
+            <div class="slider-lbl"><span>台積電 (2330) 下週價格變動（基準 2,125 元）</span><span class="c-amber" id="tsmOut">0 元 (2,125)</span></div>
+            <input type="range" id="tsmSlider" min="-100" max="100" step="10" value="0">
+          </div>
+          <div class="slider-grp">
+            <div class="slider-lbl"><span>非台積電權值與類股整體漲跌幅</span><span class="c-cyan" id="restOut">0.0%</span></div>
+            <input type="range" id="restSlider" min="-3.0" max="3.0" step="0.5" value="0">
+          </div>
+          <div class="slider-grp">
+            <div class="slider-lbl"><span>下週台股實質日均成交量（排除富時灌水）</span><span class="c-purple" id="volOut">7,500 億</span></div>
+            <input type="range" id="volSlider" min="5500" max="9500" step="500" value="7500">
+          </div>
+
+          <div class="val-result">
+            <div class="val-tile">
+              <div class="kpi-lbl">加權推估落點</div>
+              <div class="num c-green" id="idxOut">38,437</div>
+            </div>
+            <div class="val-tile">
+              <div class="kpi-lbl">距 39,000 月線反壓</div>
+              <div class="num c-amber" id="gapOut">-563 點</div>
+            </div>
+            <div class="val-tile">
+              <div class="kpi-lbl">多空對決狀態</div>
+              <div class="num c-cyan" id="stateOut">高檔箱型震盪</div>
+            </div>
+          </div>
+          <p style="font-size:11.8px;color:var(--txt-2)">* 說明：下週（12/21–24）遇歐美耶誕假期，外資交投轉淡；若量能低於 7,000 億且無台積電撐盤，39,000 以上極易遭遇解套與空單反壓；反之若帶量站上 39,200 才有機會迫使 10.46 萬口空單回補。</p>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">今天盤面五大「表面假象 vs. 白話真相」拆穿表</span>
+            <span class="pill p-red">拒絕被表面數字誤導</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>今日表面訊號</th><th>紅隊白話拆穿真實原因</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>成交量衝破 1 兆元</b></td>
+                <td>不是本土大戶瘋狂追價，而是 <b>富時指數調整尾盤集中生效</b>，光是台積電 13:30 最後一盤就爆出 21,888 張，屬於一次性被動換股灌水。</td>
+              </tr>
+              <tr>
+                <td><b>外資現貨大買 207 億</b></td>
+                <td>同日外資台指期淨空單反而<b>暴增 2,696 口到 104,631 口</b>，標準「被動指數規定要買現貨，主動部位趁高加空買保險」。</td>
+              </tr>
+              <tr>
+                <td><b>大盤終場仍收紅 +170 點</b></td>
+                <td>盤中其實一度翻黑，櫃買 OTC 大跌 1.14%、逾 500 家收黑；最後靠台積電尾盤硬拉 10 元才撐住紅盤門面。</td>
+              </tr>
+              <tr>
+                <td><b>記憶體與 PCB 突然崩跌</b></td>
+                <td>一來三天急彈乖離過大、搶短客先結帳；二來美光昨晚財報後盤後重挫，直接引發南亞科 (-9%) 與 CCL 聯茂/台光電獲利了結。</td>
+              </tr>
+              <tr>
+                <td><b>台灣央行升息反而房地產漲停</b></td>
+                <td>重貼現率雖升半碼，但央行同步<b>取消自然人第 2 戶房貸成數上限</b>並上修今年 GDP 至 13.5%，政策紅利直接點火營建股。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="panel grid-2" id="t3">
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">12/18 強弱焦點股 × 0050 / 0056 換股篩選查核器</span>
+            <span class="pill p-cyan">點擊列表看白話盯盤點</span>
+          </div>
+          <div class="filter-bar" id="catBtns">
+            <button class="f-btn active" data-cat="all" type="button">全部 (16)</button>
+            <button class="f-btn" data-cat="core" type="button">權值撐盤</button>
+            <button class="f-btn" data-cat="hot" type="button">強勢點火</button>
+            <button class="f-btn" data-cat="drop" type="button">獲利倒貨</button>
+            <button class="f-btn" data-cat="etf" type="button">0050/0056 調整</button>
+          </div>
+          <div class="filter-bar">
+            <input class="search-inp" id="stockSearch" type="text" placeholder="搜尋代號、名稱或關鍵字（如 台積電、南亞科、營建、0056）...">
+          </div>
+          <table>
+            <thead>
+              <tr><th>代號 / 名稱</th><th>分類</th><th>12/18 收盤</th><th>日漲跌</th><th>狀態標籤</th></tr>
+            </thead>
+            <tbody id="stockTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="detail-pane" id="detailPane">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 id="dTitle">台積電 (2330.TW)</h3>
+            <span class="pill p-green" id="dBadge">[A] 尾盤撐紅功臣</span>
+          </div>
+          <div class="detail-row"><b>12/18 收盤實況：</b><span id="dPrice"></span></div>
+          <div class="detail-row"><b>白話事件拆解：</b><span id="dThesis"></span></div>
+          <div class="callout-box" style="margin-top:10px">
+            <b>下週操作與風險提示：</b><span id="dCheck"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">0050 / 0056 本次換股總表（12/21 起正式啟用）</span>
+            <span class="pill p-purple">[A] 富時臺灣指數審核</span>
+          </div>
+          <div class="mini-grid-2">
+            <div class="mini-box">
+              <h4>0050 臺灣50（一進一出）</h4>
+              <p><b>納入：</b>台塑 (1301)<br><b>刪除：</b>京元電子 (2449)<br>（12/18 盤後生效）</p>
+            </div>
+            <div class="mini-box">
+              <h4>0056 高股息（五日分批過渡）</h4>
+              <p><b>納入：</b>緯穎、聯茂、神達、台塑化、祥碩<br><b>刪除：</b>聯發科、正新、日月光、華南金、兆豐金</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section class="panel grid-2" id="t4">
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">下週四交易日行事曆（12/21–12/25）× 綠黃紅三燈紀律</span>
+            <span class="pill p-amber">耶誕週減量實戰</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>日期</th><th>關鍵事件 / 休市</th><th>盤面影響白話解讀</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>12/21 (一)</b></td><td>0050 新名單啟用 / 0056 過渡第 1 天</td><td>聯茂、緯穎等迎被動買盤；聯發科、日月光留意調節賣壓。</td></tr>
+              <tr><td><b>12/23 (三)</b></td><td>21:30 <b>美國 11 月 PCE</b> &amp; Q3 GDP 終值</td><td>Fed 最看重的通膨數據，將決定美 10Y 債息是否衝破 5%。</td></tr>
+              <tr><td><b>12/24 (四)</b></td><td>美股平安夜提前收盤（台 12/25 02:00）</td><td>外資提前放假、台股成交量降溫，內資作帳中小型股較活潑。</td></tr>
+              <tr><td><b>12/25 (五)</b></td><td><b>台股（行憲紀念日）、美港韓全日休市</b></td><td>長假前週四尾盤慎防短線資金先行減碼落袋。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">兩類不同部位下週對號入座（去識別化資金上限原則）</span>
+            <span class="pill p-cyan">不追高、控水位</span>
+          </div>
+          <div class="mini-grid-2">
+            <div class="mini-box">
+              <h4>① 週三前搶反彈已有獲利者</h4>
+              <p>今天 OTC 翻黑已示警！短線漲幅過大的題材股（如連漲停機器人或乖離過大股）宜分批落袋，留現金等拉回。</p>
+            </div>
+            <div class="mini-box">
+              <h4>② 空手想等下週低接者</h4>
+              <p>避開 39,000 以上追價，利用 0056 調整期錯殺或 12/23 PCE 前震盪，鎖定有實質基本面標的（單筆控總資金 3% 內）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-title">審計級 [A] / [B] / [C] 事實查核與本週對帳總表</span>
+            <span class="pill p-purple">全量實盤核對</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>級別</th><th>查核項目</th><th>公開官方與交易所實證數據</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="pill p-green">[A]</span></td><td>本週五天振幅</td><td>12/16 最低 34,847 → 12/18 最高 39,409，震盪 4,562 點；12/18 收 38,437.38 (+170.15)，週漲 1,622.99 點 (+4.41%)。</td></tr>
+              <tr><td><span class="pill p-green">[A]</span></td><td>12/18 上市櫃結構</td><td>集中市場 793 漲 / 503 跌，但櫃買 OTC 跌 -1.14%、金融跌 -0.59%，結構明顯高檔分化。</td></tr>
+              <tr><td><span class="pill p-green">[A]</span></td><td>富時尾盤灌水實證</td><td>台積電最後一盤 13:30 單筆爆 21,888 張拉升 10 元收 2,125 元 (+1.67%)，大盤成交量破 1 兆。</td></tr>
+              <tr><td><span class="pill p-green">[A]</span></td><td>12/18 法人現期貨</td><td>三大法人買超 205.02 億（外資+207.7 / 投信-21 / 自營+17.8）；外資期貨淨空單增 2,696 口至 104,631 口。</td></tr>
+              <tr><td><span class="pill p-green">[A]</span></td><td>台灣央行理監事會</td><td>12/17 決議升息半碼至 2.125%（12/18 生效）、上修 2026 GDP 至 13.50%、取消第 2 戶房貸成數上限。</td></tr>
+              <tr><td><span class="pill p-green">[A]</span></td><td>日本央行 BOJ 決議</td><td>12/18 以 7:2 升息 1 碼至 1.5%（31 年高），日經收漲 +1.20% (60,482.35)、日圓約 161.4、新台幣 33.105 升 1.5 分。</td></tr>
+              <tr><td><span class="pill p-green">[A]</span></td><td>0050 / 0056 換股</td><td>0050 納台塑刪京元電；0056 納緯穎/聯茂/神達/台塑化/祥碩、刪聯發科等（12/21 起五日分批調整）。</td></tr>
+              <tr><td><span class="pill p-cyan">[B]</span></td><td>美股與財報衝擊</td><td>12/18 美股逢四巫日；美光財報盤後重挫拖累台廠南亞科 (-8.98%)、聯茂 (-9%)、台光電 (-5.74%)。</td></tr>
+              <tr><td><span class="pill p-amber">[A/B]</span></td><td>下週四交易日節奏</td><td>12/23 21:30 公布美國 11 月 PCE 與 Q3 GDP 終值；12/25 行憲紀念日台股與美港韓同步休市。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot-note">
+    資料來源：臺灣證券交易所、期交所、臺灣指數公司、中央銀行、日本銀行、美國聯準會及財經外媒交叉核對（2026-12-18 盤後定案）。本戰情室已全面去識別化，僅供研究參考，非投資買賣建議。
+  </footer>
+</div>
+
+<script>
+(function () {
+  var podBtn = document.getElementById("togglePodBtn");
+  var audioDrawer = document.getElementById("audioDrawer");
+  if (podBtn && audioDrawer) {
+    podBtn.addEventListener("click", function () {
+      audioDrawer.classList.toggle("open");
+      podBtn.textContent = audioDrawer.classList.contains("open") ? "🎧 收起播放器" : "🎧 收聽白話 Podcast";
+    });
+  }
+
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".panel");
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-tab");
+      tabBtns.forEach(function (b) { b.classList.remove("active"); });
+      panels.forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      var el = document.getElementById(target);
+      if (el) { el.classList.add("active"); }
+    });
+  });
+
+  var tsmSlider = document.getElementById("tsmSlider");
+  var restSlider = document.getElementById("restSlider");
+  var volSlider = document.getElementById("volSlider");
+  var tsmOut = document.getElementById("tsmOut");
+  var restOut = document.getElementById("restOut");
+  var volOut = document.getElementById("volOut");
+  var idxOut = document.getElementById("idxOut");
+  var gapOut = document.getElementById("gapOut");
+  var stateOut = document.getElementById("stateOut");
+
+  function updateSim() {
+    var dTsm = Number(tsmSlider.value);
+    var dRest = Number(restSlider.value);
+    var vol = Number(volSlider.value);
+
+    var ptsTsm = (dTsm / 10) * 80;
+    var ptsRest = 21400 * (dRest / 100);
+    var estIdx = Math.round(38437 + ptsTsm + ptsRest);
+    var gap = estIdx - 39000;
+
+    tsmOut.textContent = (dTsm >= 0 ? "+" : "") + dTsm + " 元 (" + (2125 + dTsm) + ")";
+    restOut.textContent = (dRest >= 0 ? "+" : "") + dRest.toFixed(1) + "%";
+    volOut.textContent = vol.toLocaleString() + " 億";
+    idxOut.textContent = estIdx.toLocaleString();
+    gapOut.textContent = (gap >= 0 ? "+" : "") + gap.toLocaleString() + " 點";
+
+    if (estIdx >= 39200 && vol >= 8000) {
+      idxOut.className = "num c-green";
+      stateOut.textContent = "帶量軋空突破";
+      stateOut.className = "num c-green";
+    } else if (estIdx < 37500) {
+      idxOut.className = "num c-red";
+      stateOut.textContent = "空單壓回測試";
+      stateOut.className = "num c-red";
+    } else {
+      idxOut.className = "num c-amber";
+      stateOut.textContent = "高檔箱型震盪";
+      stateOut.className = "num c-amber";
+    }
+  }
+  if (tsmSlider && restSlider && volSlider) {
+    tsmSlider.addEventListener("input", updateSim);
+    restSlider.addEventListener("input", updateSim);
+    volSlider.addEventListener("input", updateSim);
+    updateSim();
+  }
+
+  var stocks = [
+    { id:"2330.TW", name:"台積電", cat:"core", catLbl:"權值撐盤", price:"2,125.0 元", chg:"+1.67%", tier:"[A] 尾盤撐紅功臣", cls:"p-green", thesis:"12/18 最後一盤富時季度調整爆出 21,888 張巨量急拉 10 元收 2,125 元，一肩扛起大盤由黑翻紅收漲 170 點的重任。", check:"下週觀察能否守穩 2,100 元之上，決定外資 10.46 萬口空單是否鬆動。" },
+    { id:"2317.TW", name:"鴻海", cat:"core", catLbl:"權值撐盤", price:"222.5 元", chg:"+3.01%", tier:"[A] 權值強勢", cls:"p-green", thesis:"今日權值族群中表現最穩健者之一，搭配機器人題材持續吸引法人買盤進駐，收在相對高點 222.5 元。", check:"站回 220 元關卡後，下週留意能否守穩 5 日線續推。" },
+    { id:"2308.TW", name:"台達電", cat:"core", catLbl:"權值撐盤", price:"1,050.0 元", chg:"+1.45%", tier:"[A] 連兩日站穩千金", cls:"p-green", thesis:"繼 12/17 重返千元收 1,035 元後，今日在亂流中續漲 1.45% 收 1,050 元，電源與液冷長線買盤紮實。", check:"相較中小股大洗盤，表現抗震，唯忌單日急拉過度追價。" },
+    { id:"2454.TW", name:"聯發科", cat:"etf", catLbl:"0050/0056 調整", price:"3,630.0 元", chg:"+0.55%", tier:"[A] 0056 刪除股", cls:"p-amber", thesis:"今日小漲 20 元表現穩健，但已被富時臺灣高股息指數 (0056) 列為本次刪除成分股。", check:"12/21 起進入 0056 五個交易日權重過渡調整期，留意下週被動型基金分批調節賣壓。" },
+    { id:"1519.TW", name:"華城", cat:"core", catLbl:"權值撐盤", price:"600.0 元", chg:"+2.74%", tier:"[A] 站上 600 元", cls:"p-green", thesis:"繼昨日 584 元亮燈漲停後，今日不甩大盤洗盤續漲 2.74% 站上 600 元大關，北美電網需求題材續熱。", check:"連兩日累積漲幅較大，短線觀察 580 元整數跳空支撐。" },
+    { id:"2524.TW", name:"京城", cat:"hot", catLbl:"強勢點火", price:"漲停板", chg:"+9.9% 漲停", tier:"[A] 央行政策利多", cls:"p-amber", thesis:"受惠台灣央行 12/17 理監事會同步取消自然人第 2 戶房貸成數上限，營建族群今日全面噴出亮燈漲停。", check:"屬於政策急彈點火，留意短線題材發酵後之隔日籌碼續航力。" },
+    { id:"2348.TW", name:"海悅", cat:"hot", catLbl:"強勢點火", price:"漲停板", chg:"+9.9% 漲停", tier:"[A] 房市鬆綁受惠", cls:"p-amber", thesis:"房市信用管制局部鬆綁直接刺激市場預期，代銷龍頭海悅今日同步亮燈漲停。", check:"台灣央行同時升息半碼，後續仍須追蹤成交量實際回溫幅度。" },
+    { id:"4576.TW", name:"大銀微系統", cat:"hot", catLbl:"強勢點火", price:"漲停板", chg:"+9.9% 漲停", tier:"[A] 機器人連飆", cls:"p-red", thesis:"延續 12/17 強勢氣勢，今日機器人概念股繼續全面狂飆，成為盤面最熱短打主流。", check:"連續漲停乖離極大，且大盤 OTC 今日翻黑 -1.14%，追高風險高。" },
+    { id:"2464.TW", name:"盟立", cat:"hot", catLbl:"強勢點火", price:"漲停板", chg:"+9.9% 漲停", tier:"[A] 題材熱度高", cls:"p-red", thesis:"與研華、達明、所羅門、新漢、羅昇等機器人族群今日集體走強甚至亮燈漲停。", check:"純屬短線資金動能聚集，若量能縮水須防快速回吐。" },
+    { id:"2408.TW", name:"南亞科", cat:"drop", catLbl:"獲利倒貨", price:"289.0 元", chg:"-8.98%", tier:"[A] 美光財報拖累", cls:"p-red", thesis:"受昨晚美光財報後盤後重挫影響，加上前一日漲幅過大，今日成為殺盤重災區重挫近 9%。", check:"短期劇烈回吐顯示高檔籌碼尚未沉澱，等待止跌量縮訊號。" },
+    { id:"2383.TW", name:"台光電", cat:"drop", catLbl:"獲利倒貨", price:"3,780.0 元", chg:"-5.74%", tier:"[A] CCL 高檔結帳", cls:"p-red", thesis:"AI 伺服器銅箔基板指標今日遭遇獲利了結賣壓，大跌 230 元收 3,780 元。", check:"觀察 3,650–3,700 元區間能否出現買盤承接。" },
+    { id:"6213.TW", name:"聯茂", cat:"etf", catLbl:"0050/0056 調整", price:"重挫區", chg:"約 -9.0%", tier:"[A] 0056 新納入股", cls:"p-amber", thesis:"今日隨 CCL 族群重挫約 9%，但剛獲納入 0056 臺灣高股息成分股，12/21 起有五天被動買盤進駐。", check:"先殺跌後遇被動基金承接，是下週觀察法人換手的重要指標。" },
+    { id:"5274.TW", name:"信驊", cat:"drop", catLbl:"獲利倒貨", price:"12,440.0 元", chg:"-3.00%", tier:"[A] 股王高檔拉回", cls:"p-amber", thesis:"昨日衝破自家庫藏股買回上限 12,800 元至 12,825 元後，今日回檔 385 元收 12,440 元，屬合理技術消化。", check:"守在 12,000 元之上仍屬強勢高價股結構。" },
+    { id:"3017.TW", name:"奇鋐", cat:"drop", catLbl:"獲利倒貨", price:"2,505.0 元", chg:"-2.91%", tier:"[A] 散熱短線整理", cls:"p-amber", thesis:"昨日大漲 9.32% 逼近漲停後，今日逢高小幅獲利了結拉回 75 元收 2,505 元，守住 2,500 元關卡。", check:"基本面水冷趨勢未變，急漲不追、拉回守穩均線再觀察。" },
+    { id:"1301.TW", name:"台塑", cat:"etf", catLbl:"0050/0056 調整", price:"傳產權值", chg:"0050 新納入", tier:"[A] 0050 一進一出", cls:"p-cyan", thesis:"本次富時臺灣 50 指數唯一新納入成分股，12/18 盤後生效、12/21 正式啟用。", check:"傳產龍頭獲被動權值資金重新配置，下週觀察買盤持續性。" },
+    { id:"2449.TW", name:"京元電子", cat:"etf", catLbl:"0050/0056 調整", price:"IC 測試", chg:"0050 轉中型100", tier:"[A] 0050 刪除股", cls:"p-cyan", thesis:"由臺灣 50 指數刪除並轉入中型 100 指數，已完成 12/18 盤後生效換股調整。", check:"被動賣壓高峰已於今日尾盤集中消化完畢。" }
+  ];
+
+  var curCat = "all";
+  var curId = "2330.TW";
+  var tbody = document.getElementById("stockTbody");
+  var searchInp = document.getElementById("stockSearch");
+
+  function renderDetail(item) {
+    if (!item) return;
+    document.getElementById("dTitle").textContent = item.name + " (" + item.id + ")";
+    var badge = document.getElementById("dBadge");
+    badge.textContent = item.tier;
+    badge.className = "pill " + item.cls;
+    document.getElementById("dPrice").textContent = item.price + "（漲跌：" + item.chg + "）";
+    document.getElementById("dThesis").textContent = item.thesis;
+    document.getElementById("dCheck").textContent = item.check;
+  }
+
+  function renderTable() {
+    var kw = (searchInp.value || "").trim().toLowerCase();
+    var filtered = stocks.filter(function (s) {
+      var catOk = (curCat === "all") || (s.cat === curCat);
+      var kwOk = !kw || s.id.toLowerCase().indexOf(kw) >= 0 || s.name.toLowerCase().indexOf(kw) >= 0 || s.thesis.toLowerCase().indexOf(kw) >= 0;
+      return catOk && kwOk;
+    });
+    tbody.innerHTML = "";
+    filtered.forEach(function (s) {
+      var tr = document.createElement("tr");
+      tr.className = "clickable" + (s.id === curId ? " selected" : "");
+      var chgCls = (s.chg.indexOf("-") >= 0) ? "c-red" : "c-green";
+      tr.innerHTML = "<td><b>" + s.name + "</b><br><small style='color:#8b9bb4'>" + s.id + "</small></td>"
+        + "<td>" + s.catLbl + "</td>"
+        + "<td>" + s.price + "</td>"
+        + "<td class='" + chgCls + "'><b>" + s.chg + "</b></td>"
+        + "<td><span class='pill " + s.cls + "'>" + s.tier + "</span></td>";
+      tr.addEventListener("click", function () {
+        curId = s.id;
+        renderDetail(s);
+        renderTable();
+      });
+      tbody.appendChild(tr);
+    });
+    if (filtered.length > 0 && !filtered.some(function (x) { return x.id === curId; })) {
+      curId = filtered[0].id;
+      renderDetail(filtered[0]);
+    }
+  }
+
+  document.querySelectorAll("#catBtns .f-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#catBtns .f-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      curCat = btn.getAttribute("data-cat");
+      renderTable();
+    });
+  });
+  if (searchInp) {
+    searchInp.addEventListener("input", renderTable);
+  }
+  renderDetail(stocks[0]);
+  renderTable();
+})();
+</script>
+</body>
+</html>
